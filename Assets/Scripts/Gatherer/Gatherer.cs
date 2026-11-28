@@ -79,7 +79,7 @@ public class Gatherer : MonoBehaviour
             assignedNode = null;
             animator.SetBool("hasAssignedNode", false);
         }
-        else if (assignedNode == null && nodeExist && !animator.GetBool("isNotEmpty"))
+        else if (assignedNode == null && nodeExist)
         {
             AppointAssignedNode();
         }

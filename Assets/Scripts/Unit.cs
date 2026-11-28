@@ -3,12 +3,11 @@ using UnityEngine;
 public class Unit : MonoBehaviour, IDamageable
 {
     public float unitMaxHealth;
+    public float currentHealth;
     public HealthTracker healthTracker;
     public bool isGatherer = false;
 
     public bool IsDead { get; private set; }
-
-    private float currentHealth;
 
     private void Start()
     {
@@ -36,7 +35,12 @@ public class Unit : MonoBehaviour, IDamageable
         {
             if (!isGatherer)
             {
-                UnitSelectionManager.Instance.allUnitsList.Add(gameObject);
+                AttackController attackController = gameObject.GetComponent<AttackController>();
+                
+                if (attackController.isPlayer)
+                {
+                    UnitSelectionManager.Instance.allUnitsList.Add(gameObject);
+                }
             }
         }
     }

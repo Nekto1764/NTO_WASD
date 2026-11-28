@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 4415208991812140409}
   m_Layer: 7
   m_Name: Spearman
-  m_TagString: Untagged
+  m_TagString: Spearman
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -308,6 +308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   unitMaxHealth: 100
+  currentHealth: 0
   healthTracker: {fileID: 520355241874188605}
   isGatherer: 0
 --- !u!114 &7771891067367559097
@@ -345,10 +346,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc177ddcb287a714fb8770ac32a02f95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackController
-  aggroRadius: 0.8
-  autoAcquireRadius: 2.5
+  aggroRadius: 2
+  autoAcquireRadius: 1
   isPlayer: 1
-  unitDamage: 50
+  unitDamage: 10
   targetToAttack: {fileID: 0}
   indicatorRenderer: {fileID: 1533136932473020555}
   idleStateMaterial: {fileID: 2100000, guid: 810172081634447409c81673f9b6100a, type: 2}

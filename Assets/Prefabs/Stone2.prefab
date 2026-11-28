@@ -113,7 +113,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3, y: 1.5, z: 3}
+  m_Size: {x: 2, y: 1.5, z: 2}
   m_Center: {x: 0, y: 0.7, z: 0}
 --- !u!114 &93624011174679149
 MonoBehaviour:
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a5f964fcfbd0df42978378a60aa5f2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
-  resources: 100
+  resources: 500
   depletionRate: 1
   resourceType: 2
 --- !u!208 &4033457562406291818

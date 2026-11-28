@@ -151,23 +151,43 @@ public class AttackController : MonoBehaviour
         if (UnitSelectionManager.Instance == null) return null;
 
         Transform closest = null;
-        float minDistance = edgeRadius;
+        // float minDistance = edgeRadius;
 
-        foreach (GameObject obj in UnitSelectionManager.Instance.allUnitsList)
+        // foreach (GameObject obj in UnitSelectionManager.Instance.allUnitsList)
+        // {
+        //     if (obj == null || obj == gameObject) continue;
+        //     if (IsDeadUnit(obj)) continue;
+
+        //     AttackController other = obj.GetComponent<AttackController>();
+        //     bool otherIsPlayer = other != null ? other.isPlayer : !isPlayer;
+        //     if (other == null && obj.GetComponent<Unit>() == null) continue;
+        //     if (otherIsPlayer == isPlayer) continue;
+
+        //     float distance = GetEdgeDistanceTo(obj.transform);
+        //     if (distance <= minDistance)
+        //     {
+        //         minDistance = distance;
+        //         closest = obj.transform;
+        //     }
+        // }
+
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, edgeRadius);
+
+        foreach (Collider hitCollider in hitColliders)
         {
-            if (obj == null || obj == gameObject) continue;
-            if (IsDeadUnit(obj)) continue;
-
-            AttackController other = obj.GetComponent<AttackController>();
-            bool otherIsPlayer = other != null ? other.isPlayer : !isPlayer;
-            if (other == null && obj.GetComponent<Unit>() == null) continue;
-            if (otherIsPlayer == isPlayer) continue;
-
-            float distance = GetEdgeDistanceTo(obj.transform);
-            if (distance <= minDistance)
+            if (isPlayer)
             {
-                minDistance = distance;
-                closest = obj.transform;
+                if (hitCollider.CompareTag("Enemy"))
+                {
+                    closest = hitCollider.gameObject.transform;
+                }
+            }
+            else
+            {
+                if (hitCollider.CompareTag("Spearman") || hitCollider.CompareTag("Building"))
+                {
+                    closest = hitCollider.gameObject.transform;
+                }
             }
         }
 

@@ -78,15 +78,20 @@ public class PlacementState : IBuildingState
         }
 
         Vector3 worldPosition = grid.CellToWorld(gridPosition);
-        // Collider[] colliders = Physics.OverlapBox(worldPosition, new Vector3(0.5f, 0.5f, 0.5f), Quaternion.identity);
+        Collider[] colliders = Physics.OverlapBox(worldPosition + new Vector3(1f, 1f, 1f), new Vector3(1f, 1f, 1f), Quaternion.identity);
 
-        // foreach (var collider in colliders)
-        // {
-        //     if (collider.CompareTag("Unit") || collider.CompareTag("Enemy"))
-        //     {
-        //         return false;
-        //     }
-        // }
+        // GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        // cube.name = "MyCube";
+        // cube.transform.position = worldPosition + new Vector3(1f, 1f, 1f);
+        // cube.transform.localScale = new Vector3(2f, 2f, 2f);
+
+        foreach (var collider in colliders)
+        {
+            if (collider.CompareTag("Tree") || collider.CompareTag("Stone"))
+            {
+                return false;
+            }
+        }
 
         return true;
     }

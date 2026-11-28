@@ -38,7 +38,8 @@ public class HealthTracker : MonoBehaviour
 
         while (elapsedTime < duration)
         {
-            HealthBarSlider.value = Mathf.Lerp(startValue, targetValue, elapsedTime / duration);
+            // HealthBarSlider.value = Mathf.Lerp(startValue, targetValue, elapsedTime / duration);
+            HealthBarSlider.value = targetValue;
             elapsedTime += Time.deltaTime;
             yield return null;
         }

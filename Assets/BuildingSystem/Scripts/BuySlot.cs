@@ -14,7 +14,7 @@ public class BuySlot : MonoBehaviour
 
     public int databaseItemID;
 
-    public float trainingTime = 5;
+    public float trainingTime = 2;
 
     public BuildSlotProgress myBuildSlotProgress;
 

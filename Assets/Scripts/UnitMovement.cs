@@ -91,7 +91,7 @@ public class UnitMovement : MonoBehaviour
 
             if (gatherer != null)
             {
-                if (gatherer.assignedNode == null || Vector3.Distance(gatherer.assignedNode.position, position) > 2f)
+                if (gatherer.assignedNode == null || Vector3.Distance(gatherer.assignedNode.position, position) > 1f)
                 {
                     gatherer.CancelHarvesting();
                 }
@@ -102,7 +102,7 @@ public class UnitMovement : MonoBehaviour
         if (agent == null) return;
 
         if (isCommandedToMove && agent.hasPath && !agent.pathPending
-            && Vector3.Distance(agent.destination, position) < 0.25f)
+            && Vector3.Distance(agent.destination, position) < 0.05f)
         {
             agent.isStopped = false;
             return;

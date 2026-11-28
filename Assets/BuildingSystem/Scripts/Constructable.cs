@@ -5,20 +5,24 @@ using UnityEngine.AI;
 
 public class Constructable : MonoBehaviour, IDamageable
 {
-    private float constHealth;
+    public float constHealth;
     public float constMaxHealth;
 
     public GameObject treesFinder;
+    public Collider boxCollider;
 
     // public HealthTracker healthTracker;
 
     public bool isEnemy = false;
+    public bool IsDead { get; private set; }
 
     public Gatherer joinedGatherer;
 
     public BuildingType buildingType;
 
     public Vector3 buildPosition; 
+
+    
 
     private void Start()
     {
@@ -30,9 +34,15 @@ public class Constructable : MonoBehaviour, IDamageable
     {
         // healthTracker.UpdateSliderValue(constHealth, constMaxHealth);
 
-        if (constHealth <= 0)
+        if (!IsDead && constHealth <= 0)
         {
             ResourceManager.Instance.UpdateBuildingChanged(buildingType, false, buildPosition);
+            IsDead = true;
+
+            if (joinedGatherer != null)
+            {
+                Destroy(joinedGatherer.gameObject);
+            }
 
             Destroy(gameObject);
         }
@@ -40,12 +50,19 @@ public class Constructable : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage)
     {
+        if (IsDead) return;
+
         constHealth -= damage;
         UpdateHealthUI();
     }
 
     public void ConstructableWasPlaced()
     {
+        if (boxCollider != null)
+        {
+            boxCollider.enabled = true;
+        }
+
         if (treesFinder != null)
         {
             treesFinder.SetActive(true);

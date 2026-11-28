@@ -8,6 +8,8 @@ TagManager:
   - Enemy
   - Tree
   - Stone
+  - Spearman
+  - Building
   layers:
   - Default
   - TransparentFX
