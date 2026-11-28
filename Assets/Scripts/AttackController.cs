@@ -1,3 +1,4 @@
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -181,10 +182,18 @@ public class AttackController : MonoBehaviour
                 {
                     closest = hitCollider.gameObject.transform;
                 }
+                else if (hitCollider.CompareTag("Building") && hitCollider.GetComponent<Constructable>().isEnemy)
+                {
+                    closest = hitCollider.gameObject.transform;
+                }
             }
             else
             {
-                if (hitCollider.CompareTag("Spearman") || hitCollider.CompareTag("Building"))
+                if (hitCollider.CompareTag("Spearman"))
+                {
+                    closest = hitCollider.gameObject.transform;
+                }
+                else if (hitCollider.CompareTag("Building") && !hitCollider.GetComponent<Constructable>().isEnemy)
                 {
                     closest = hitCollider.gameObject.transform;
                 }

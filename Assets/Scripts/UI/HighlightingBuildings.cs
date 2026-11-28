@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class HighlightingBuildings : MonoBehaviour
 {
@@ -73,21 +74,30 @@ public class HighlightingBuildings : MonoBehaviour
                 return;
 
             GameObject gameObject = placementSystem.objectPlacer.placedGameObjects[gameObjectIndex];
-            BuildingType selectedBuildingType = gameObject.GetComponent<Constructable>().buildingType;
 
-            if (selectedBuildingType == BuildingType.Barrack)
+            if (!gameObject.GetComponent<Constructable>().isEnemy)
             {
-                Barrack.SetActive(true);
+                BuildingType selectedBuildingType = gameObject.GetComponent<Constructable>().buildingType;
 
-                BuyingSystem.SetActive(false);
-                Actions.SetActive(false);
+                if (selectedBuildingType == BuildingType.Barrack)
+                {
+                    Barrack.SetActive(true);
+
+                    BuyingSystem.SetActive(false);
+                    Actions.SetActive(false);
+                }
+                else
+                {
+                    Actions.SetActive(true);
+
+                    BuyingSystem.SetActive(false);
+                    Barrack.SetActive(false);
+                }
             }
             else
             {
-                Actions.SetActive(true);
-
-                BuyingSystem.SetActive(false);
-                Barrack.SetActive(false);
+                gameObjectIndex = -1;
+                selectedData = null;
             }
         }
     }

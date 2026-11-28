@@ -100,18 +100,18 @@ public class PlacementSystem : MonoBehaviour
         inSellMode = false;
     }
 
-    public void PlaceStructureTo(Vector3Int gridPosition)
+    public void PlaceStructureTo(Vector3Int gridPosition, int objectIndex)
     {
-        int index = objectPlacer.PlaceObject(database.objectsData[0].Prefab, grid.CellToWorld(gridPosition));
+        int index = objectPlacer.PlaceObject(database.objectsData[objectIndex].Prefab, grid.CellToWorld(gridPosition));
 
-        BuildingType buildingType = database.objectsData[0].thisBuildingType;
+        BuildingType buildingType = database.objectsData[objectIndex].thisBuildingType;
         ResourceManager.Instance.UpdateBuildingChanged(buildingType, true, new Vector3());
 
         GridData selectedData = floorData;
 
         selectedData.AddObjectAt(gridPosition,
-            database.objectsData[0].Size,
-            database.objectsData[0].ID,
+            database.objectsData[objectIndex].Size,
+            database.objectsData[objectIndex].ID,
             index);
 
         previewSystem.UpdatePosition(grid.CellToWorld(gridPosition), false);
