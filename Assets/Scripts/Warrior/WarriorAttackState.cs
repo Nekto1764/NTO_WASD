@@ -60,7 +60,7 @@ public class WarriorAttackState : StateMachineBehaviour
             return;
         }
 
-        float stopDistance = attackController.GetAttackStopCenterDistance(target);
+        float stopDistance = 2f;
         float resumeDistance = stopDistance + ResumeDistanceBuffer;
         float distanceToTarget = Vector3.Distance(target.position, animator.transform.position);
 
@@ -91,7 +91,7 @@ public class WarriorAttackState : StateMachineBehaviour
 
     private void StopAttacking(Animator animator)
     {
-        if (agent != null)
+        if (agent != null && agent.isActiveAndEnabled)
         {
             agent.isStopped = false;
             agent.updateRotation = true;
@@ -104,17 +104,38 @@ public class WarriorAttackState : StateMachineBehaviour
         Transform target = attackController.targetToAttack;
         if (target == null) return;
 
-        Unit targetUnit = target.GetComponent<Unit>();
-        if (targetUnit != null && targetUnit.IsDead)
+        if (target.GetComponent<Unit>())
         {
-            attackController.targetToAttack = null;
-            return;
+            Unit targetUnit = target.GetComponent<Unit>();
+
+            if (targetUnit != null && targetUnit.IsDead)
+            {
+                attackController.targetToAttack = null;
+                return;
+            }
+
+            AttackController targetController = target.GetComponent<AttackController>();
+            targetController?.OnAttackedBy(attackController.transform);
+
+            // Debug.Log($"Take damage {targetUnit}");
+            targetUnit?.TakeDamage(attackController.unitDamage);
         }
+        else if (target.GetComponent<Constructable>())
+        {
+            Constructable targetUnit = target.GetComponent<Constructable>();
 
-        AttackController targetController = target.GetComponent<AttackController>();
-        targetController?.OnAttackedBy(attackController.transform);
+            // if (targetUnit != null && targetUnit.IsDead)
+            // {
+            //     attackController.targetToAttack = null;
+            //     return;
+            // }
 
-        targetUnit?.TakeDamage(attackController.unitDamage);
+            AttackController targetController = target.GetComponent<AttackController>();
+            targetController?.OnAttackedBy(attackController.transform);
+
+            // Debug.Log($"Take damage build {targetUnit}");
+            targetUnit?.TakeDamage(attackController.unitDamage);
+        }
     }
 
     private void LookAtTarget()

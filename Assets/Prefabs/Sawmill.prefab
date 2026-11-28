@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6322679815919452217
 Transform:
   m_ObjectHideFlags: 0
@@ -49,7 +49,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7134269335717039843
 Transform:
   m_ObjectHideFlags: 0
@@ -1172,7 +1172,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5825417402644207599
 Transform:
   m_ObjectHideFlags: 0
@@ -1930,7 +1930,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7153129723793334013
 Transform:
   m_ObjectHideFlags: 0
@@ -2184,7 +2184,7 @@ GameObject:
   - component: {fileID: 3221524885726415615}
   m_Layer: 0
   m_Name: Sawmill
-  m_TagString: Untagged
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2210,6 +2210,7 @@ Transform:
   - {fileID: 7134269335717039843}
   - {fileID: 7153129723793334013}
   - {fileID: 7683133241483956532}
+  - {fileID: 4010257488508742446}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2441456564245185518
@@ -2224,9 +2225,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9954696eda13dc94eb858e651bf7c8fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Constructable
+  constHealth: 0
   constMaxHealth: 100
   treesFinder: {fileID: 3635076257001131368}
+  boxCollider: {fileID: 3221524885726415615}
   isEnemy: 0
+  joinedGatherer: {fileID: 0}
   buildingType: 4
   buildPosition: {x: 0, y: 0, z: 0}
 --- !u!65 &3221524885726415615
@@ -2246,10 +2250,10 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2, y: 2, z: 2}
+  m_Center: {x: 1, y: 1, z: 1}
 --- !u!1 &8782106193217364115
 GameObject:
   m_ObjectHideFlags: 0
@@ -2394,7 +2398,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3207316186557010204
 Transform:
   m_ObjectHideFlags: 0

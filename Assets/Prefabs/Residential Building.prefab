@@ -1214,7 +1214,7 @@ GameObject:
   - component: {fileID: 2896687539465560990}
   m_Layer: 0
   m_Name: Residential Building
-  m_TagString: Untagged
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1256,8 +1256,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9954696eda13dc94eb858e651bf7c8fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Constructable
+  constHealth: 0
   constMaxHealth: 100
+  treesFinder: {fileID: 0}
+  boxCollider: {fileID: 2896687539465560990}
   isEnemy: 0
+  joinedGatherer: {fileID: 0}
   buildingType: 2
   buildPosition: {x: 0, y: 0, z: 0}
 --- !u!65 &2896687539465560990
@@ -1277,10 +1281,10 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2, y: 2, z: 2}
+  m_Center: {x: 1, y: 1, z: 1}
 --- !u!1 &8671953766117248500
 GameObject:
   m_ObjectHideFlags: 0

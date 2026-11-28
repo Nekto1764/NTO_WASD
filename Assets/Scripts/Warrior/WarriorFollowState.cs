@@ -27,6 +27,8 @@ public class WarriorFollowState : StateMachineBehaviour
 
     public override void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (!agent.isActiveAndEnabled) return;
+
         if (attackController == null || agent == null || attackController.targetToAttack == null)
         {
             animator.SetBool("isFollowing", false);
@@ -34,34 +36,69 @@ public class WarriorFollowState : StateMachineBehaviour
         }
 
         Transform target = attackController.targetToAttack;
-        Unit targetUnit = target.GetComponent<Unit>();
-        if (targetUnit != null && targetUnit.IsDead)
-        {
-            attackController.targetToAttack = null;
-            animator.SetBool("isFollowing", false);
-            return;
+
+        if (target.GetComponent<Unit>()){
+            Unit targetUnit = target.GetComponent<Unit>();
+            if (targetUnit != null && targetUnit.IsDead)
+            {
+                attackController.targetToAttack = null;
+                animator.SetBool("isFollowing", false);
+                return;
+            }
+
+            if (unitMovement != null && unitMovement.isCommandedToMove)
+            {
+                animator.SetBool("isFollowing", false);
+                animator.SetBool("isAttacking", false);
+                return;
+            }
+
+            float stopDistance = attackController.GetAttackStopCenterDistance(target);
+            float distanceToTarget = Vector3.Distance(target.position, animator.transform.position);
+
+            agent.isStopped = false;
+            agent.updateRotation = true;
+            agent.stoppingDistance = stopDistance;
+            agent.SetDestination(target.position);
+
+            FaceTarget(animator.transform, target.position);
+
+            if (distanceToTarget <= stopDistance + ArriveBuffer)
+            {
+                EnterAttackRange(animator);
+            }
         }
-
-        if (unitMovement != null && unitMovement.isCommandedToMove)
+        else if (target.GetComponent<Constructable>())
         {
-            animator.SetBool("isFollowing", false);
-            animator.SetBool("isAttacking", false);
-            return;
-        }
+            Constructable targetUnit = target.GetComponent<Constructable>();
+            if (targetUnit != null && targetUnit.IsDead)
+            {
+                attackController.targetToAttack = null;
+                animator.SetBool("isFollowing", false);
+                return;
+            }
 
-        float stopDistance = attackController.GetAttackStopCenterDistance(target);
-        float distanceToTarget = Vector3.Distance(target.position, animator.transform.position);
+            if (unitMovement != null && unitMovement.isCommandedToMove)
+            {
+                animator.SetBool("isFollowing", false);
+                animator.SetBool("isAttacking", false);
+                return;
+            }
 
-        agent.isStopped = false;
-        agent.updateRotation = true;
-        agent.stoppingDistance = stopDistance;
-        agent.SetDestination(target.position);
+            float stopDistance = 2f;
+            float distanceToTarget = Vector3.Distance(target.position, animator.transform.position);
+            
+            agent.isStopped = false;
+            agent.updateRotation = true;
+            agent.stoppingDistance = stopDistance;
+            agent.SetDestination(target.position);
 
-        FaceTarget(animator.transform, target.position);
+            FaceTarget(animator.transform, target.position);
 
-        if (distanceToTarget <= stopDistance + ArriveBuffer)
-        {
-            EnterAttackRange(animator);
+            if (distanceToTarget <= stopDistance + ArriveBuffer)
+            {
+                EnterAttackRange(animator);
+            }
         }
     }
 

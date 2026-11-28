@@ -157,7 +157,11 @@ public class UnitSelectionManager : MonoBehaviour
 
     private void MultiSelect(GameObject unit)
     {
-        if (!unitsSelected.Contains(unit))
+        AttackController attackController = unit.GetComponent<AttackController>();
+
+        if (attackController.isPlayer)
+        {
+            if (!unitsSelected.Contains(unit))
         {
             unitsSelected.Add(unit);
             SelectUnit(unit, true);
@@ -167,6 +171,7 @@ public class UnitSelectionManager : MonoBehaviour
             SelectUnit(unit, false);
             unitsSelected.Remove(unit);
         }
+        }  
     }
 
     public void DeselectAll()
@@ -189,23 +194,36 @@ public class UnitSelectionManager : MonoBehaviour
 
     private void SelectByClicking(GameObject unit)
     {
-        DeselectAll();
-        unitsSelected.Add(unit);
-        SelectUnit(unit, true);
-    }
+        AttackController attackController = unit.GetComponent<AttackController>();
 
-    internal void DragSelect(GameObject unit)
-    {
-        if (!unitsSelected.Contains(unit))
+        if (!unit.GetComponent<Unit>().isGatherer && attackController.isPlayer)
         {
+            DeselectAll();
             unitsSelected.Add(unit);
             SelectUnit(unit, true);
         }
     }
 
+    internal void DragSelect(GameObject unit)
+    {
+        AttackController attackController = unit.GetComponent<AttackController>();
+
+        if (attackController.isPlayer)
+        {
+            if (!unitsSelected.Contains(unit))
+            {
+                unitsSelected.Add(unit);
+                SelectUnit(unit, true);
+            }
+        }
+    }
+
     private void SelectUnit(GameObject unit, bool isSelected)
     {
-        TriggerSelectionIndicator(unit, isSelected);
+        if (!unit.GetComponent<Unit>().isGatherer)
+        {
+            TriggerSelectionIndicator(unit, isSelected);
+        }
         EnableUnitMovement(unit, isSelected);
     }
 
