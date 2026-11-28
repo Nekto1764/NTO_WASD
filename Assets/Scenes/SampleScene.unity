@@ -75857,7 +75857,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fireflyPrefab: {fileID: 9180000000000000001, guid: cf6f60718293a4b5c6d7e8f9a0b1c2d3, type: 3}
-  count: 450
+  count: 900
   areaMin: {x: -100, y: -100}
   areaMax: {x: 140, y: 140}
   heightRange: {x: 0.2, y: 4.8}

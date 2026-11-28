@@ -44,9 +44,10 @@ public class Firefly : MonoBehaviour
         pointLight = GetComponentInChildren<Light>();
         mpb = new MaterialPropertyBlock();
         baseColor = new Color(1f, 0.95f, 0.45f, 1f);
+
         if (renderers.Length > 0 && renderers[0].sharedMaterial != null)
         {
-            var mat = renderers[0].sharedMaterial;
+            Material mat = renderers[0].sharedMaterial;
             if (mat.HasProperty(BaseColorId)) baseColor = mat.GetColor(BaseColorId);
             else if (mat.HasProperty(ColorId)) baseColor = mat.GetColor(ColorId);
         }
@@ -54,34 +55,24 @@ public class Firefly : MonoBehaviour
 
     private void OnEnable()
     {
-        PickNewTarget();
         speed = Random.Range(speedRange.x, speedRange.y);
         brightness = Random.Range(brightnessRange.x, brightnessRange.y);
         lightIntensityBase = Random.Range(lightIntensityRange.x, lightIntensityRange.y) * brightness;
         lightRangeBase = Random.Range(lightRangeRange.x, lightRangeRange.y) * Mathf.Lerp(0.8f, 1.2f, Mathf.InverseLerp(brightnessRange.x, brightnessRange.y, brightness));
-        wanderTimer = Random.Range(wanderIntervalRange.x, wanderIntervalRange.y);
-        ScheduleBlink();
+
         visible = true;
         alpha = 1f;
         visibleTimer = Random.Range(visibleDurationRange.x, visibleDurationRange.y);
+        wanderTimer = Random.Range(wanderIntervalRange.x, wanderIntervalRange.y);
+        PickNewTarget();
+        ScheduleBlink();
         ApplyAlpha(1f);
     }
 
     private void Update()
     {
         float dt = Time.deltaTime;
-
-        wanderTimer -= dt;
-        if (wanderTimer <= 0f || Vector3.Distance(transform.position, target) < 0.2f)
-        {
-            PickNewTarget();
-            wanderTimer = Random.Range(wanderIntervalRange.x, wanderIntervalRange.y);
-        }
-
-        Vector3 pos = Vector3.MoveTowards(transform.position, target, speed * dt);
-        pos.y += Mathf.Sin(Time.time * (1.5f + speed) + GetInstanceID() * 0.1f) * dt * 0.25f;
-        pos.y = Mathf.Clamp(pos.y, heightRange.x, heightRange.y);
-        transform.position = pos;
+        Move(dt);
 
         if (visible)
         {
@@ -97,16 +88,17 @@ public class Firefly : MonoBehaviour
             hiddenTimer -= dt;
             alpha = Mathf.MoveTowards(alpha, 0f, dt / Mathf.Max(0.01f, fadeDuration));
             ApplyAlpha(alpha);
+
             if (hiddenTimer <= 0f)
             {
-                Vector3 p = RandomPoint();
-                transform.position = p;
+                transform.position = RandomPoint();
                 PickNewTarget();
                 visible = true;
                 alpha = 0f;
                 visibleTimer = Random.Range(visibleDurationRange.x, visibleDurationRange.y);
                 ScheduleBlink();
             }
+
             return;
         }
 
@@ -126,6 +118,7 @@ public class Firefly : MonoBehaviour
                 targetAlpha = Mathf.Lerp(1f, 0.05f, 1f - (blinkDuration - fadeDuration) / Mathf.Max(0.01f, fadeDuration));
             else
                 targetAlpha = Mathf.Lerp(0.05f, 1f, 1f - blinkDuration / Mathf.Max(0.01f, fadeDuration));
+
             if (blinkDuration <= 0f)
             {
                 blinking = false;
@@ -136,6 +129,21 @@ public class Firefly : MonoBehaviour
 
         alpha = Mathf.MoveTowards(alpha, targetAlpha, dt / Mathf.Max(0.01f, fadeDuration));
         ApplyAlpha(alpha);
+    }
+
+    private void Move(float dt)
+    {
+        wanderTimer -= dt;
+        if (wanderTimer <= 0f || Vector3.Distance(transform.position, target) < 0.2f)
+        {
+            PickNewTarget();
+            wanderTimer = Random.Range(wanderIntervalRange.x, wanderIntervalRange.y);
+        }
+
+        Vector3 pos = Vector3.MoveTowards(transform.position, target, speed * dt);
+        float bob = Mathf.Sin(Time.time * (1.5f + speed) + GetInstanceID() * 0.1f) * dt * 0.25f;
+        pos.y = Mathf.Clamp(pos.y + bob, heightRange.x, heightRange.y);
+        transform.position = pos;
     }
 
     private void ScheduleBlink()
@@ -167,26 +175,23 @@ public class Firefly : MonoBehaviour
         c.b = Mathf.Clamp01(baseColor.b * (0.7f + 0.6f * brightness));
         c.a = visualA;
 
-        if (renderers != null)
+        for (int i = 0; i < renderers.Length; i++)
         {
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                var r = renderers[i];
-                if (r == null) continue;
-                r.GetPropertyBlock(mpb);
-                mpb.SetColor(BaseColorId, c);
-                mpb.SetColor(ColorId, c);
-                r.SetPropertyBlock(mpb);
-                r.enabled = visualA > 0.01f;
-            }
+            Renderer r = renderers[i];
+            if (r == null) continue;
+
+            r.GetPropertyBlock(mpb);
+            mpb.SetColor(BaseColorId, c);
+            mpb.SetColor(ColorId, c);
+            r.SetPropertyBlock(mpb);
+            r.enabled = visualA > 0.01f;
         }
 
-        if (pointLight != null)
-        {
-            pointLight.enabled = visualA > 0.02f;
-            pointLight.intensity = lightIntensityBase * a;
-            pointLight.range = lightRangeBase;
-            pointLight.color = new Color(0.85f, 1f, 0.45f, 1f);
-        }
+        if (pointLight == null) return;
+
+        pointLight.enabled = visualA > 0.02f;
+        pointLight.intensity = lightIntensityBase * a;
+        pointLight.range = lightRangeBase;
+        pointLight.color = new Color(0.85f, 1f, 0.45f, 1f);
     }
 }
