@@ -563,7 +563,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 3604910267315413281}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.76
+  m_Radius: 0.3
   m_Speed: 3
   m_Acceleration: 12
   avoidancePriority: 50
@@ -628,7 +628,7 @@ MonoBehaviour:
   moveSpeed: 3
   acceleration: 12
   stoppingDistance: 0.2
-  agentRadius: 0.6
+  agentRadius: 0.3
   turnSpeed: 360
   ground:
     serializedVersion: 2
@@ -648,8 +648,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc177ddcb287a714fb8770ac32a02f95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackController
-  aggroRadius: 4
-  autoAcquireRadius: 2
+  aggroRadius: 5
+  autoAcquireRadius: 3
   isPlayer: 1
   unitDamage: 10
   targetToAttack: {fileID: 0}

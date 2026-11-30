@@ -8,7 +8,7 @@ public class UnitMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float acceleration = 12f;
     [SerializeField] private float stoppingDistance = 0.2f;
-    [SerializeField] private float agentRadius = 0.15f;
+    [SerializeField] private float agentRadius = 0.3f;
     [SerializeField] private float turnSpeed = 360f;
 
     [Header("Input")]

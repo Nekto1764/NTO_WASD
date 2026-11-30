@@ -554,7 +554,7 @@ GameObject:
   - component: {fileID: 8909841487921696627}
   - component: {fileID: 8950513706558621867}
   m_Layer: 8
-  m_Name: SpearmanEnemy
+  m_Name: SpearmanEnemyOLD
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

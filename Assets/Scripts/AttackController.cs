@@ -82,15 +82,18 @@ public class AttackController : MonoBehaviour
     }
 
     // Вызывается, когда по этому юниту нанесли удар
-    public void OnAttackedBy(Transform attacker)
+    public void OnAttackedBy()
     {
-        if (attacker == null) return;
         if (selfUnit != null && selfUnit.IsDead) return;
 
         // bool isRunningAway = unitMovement != null && unitMovement.isCommandedToMove;
         if (targetToAttack == null)
         {
-            SetTarget(attacker);
+            Transform nextEnemy = FindNearestEnemyInRange(autoAcquireRadius);
+            if (nextEnemy != null)
+            {
+                SetTarget(nextEnemy);
+            }
         }
     }
 
@@ -117,17 +120,18 @@ public class AttackController : MonoBehaviour
         }
     }
 
-    private void TryAutoAggro(bool commandedToMove)
+    public void TryAutoAggro(bool commandedToMove)
     {
         if (targetToAttack != null) return;
 
-        bool canAutoAggro = !isPlayer || (unitMovement != null && !commandedToMove);
+        bool canAutoAggro = !isPlayer || (unitMovement != null); //  && !commandedToMove
         if (!canAutoAggro) return;
 
         Transform nearbyEnemy = FindNearestEnemyInRange(aggroRadius);
         if (nearbyEnemy != null)
         {
             SetTarget(nearbyEnemy);
+            
         }
     }
 
@@ -152,7 +156,7 @@ public class AttackController : MonoBehaviour
         if (UnitSelectionManager.Instance == null) return null;
 
         Transform closest = null;
-        // float minDistance = edgeRadius;
+        float minDistance = edgeRadius;
 
         // foreach (GameObject obj in UnitSelectionManager.Instance.allUnitsList)
         // {
@@ -180,7 +184,13 @@ public class AttackController : MonoBehaviour
             {
                 if (hitCollider.CompareTag("Enemy"))
                 {
-                    closest = hitCollider.gameObject.transform;
+                    float distance = GetEdgeDistanceTo(hitCollider.gameObject.transform);
+                    if (distance <= minDistance)
+                    {
+                        minDistance = distance;
+                        closest = hitCollider.gameObject.transform;
+                    }
+                    
                 }
                 else if (hitCollider.CompareTag("Building") && hitCollider.GetComponent<Constructable>().isEnemy)
                 {

@@ -47,11 +47,12 @@ public class BuySystem : MonoBehaviour
             return;
         }
 
-        Vector3 spawnPosition = barrack.transform.position + new Vector3(-0.75f, 0, 0);
+        Vector3 spawnPosition = barrack.transform.position + new Vector3(0.5f, 0, -0.5f);
         GameObject nuwUnit = Instantiate(unitPrefab, spawnPosition, Quaternion.identity);
         UnitMovement unitMovement = nuwUnit.GetComponent<UnitMovement>();
 
-        unitMovement.MoveTo(spawnPosition + new Vector3(-0.5f, 0, 0), false);
+        unitMovement.MoveTo(spawnPosition + new Vector3(0, 0, -1f), false);
+        unitMovement.isCommandedToMove = false;
     }
 
     #endregion

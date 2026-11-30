@@ -115,7 +115,7 @@ public class WarriorAttackState : StateMachineBehaviour
             }
 
             AttackController targetController = target.GetComponent<AttackController>();
-            targetController?.OnAttackedBy(attackController.transform);
+            targetController?.OnAttackedBy();
 
             // Debug.Log($"Take damage {targetUnit}");
             targetUnit?.TakeDamage(attackController.unitDamage);
@@ -131,7 +131,7 @@ public class WarriorAttackState : StateMachineBehaviour
             // }
 
             AttackController targetController = target.GetComponent<AttackController>();
-            targetController?.OnAttackedBy(attackController.transform);
+            targetController?.OnAttackedBy();
 
             // Debug.Log($"Take damage build {targetUnit}");
             targetUnit?.TakeDamage(attackController.unitDamage);

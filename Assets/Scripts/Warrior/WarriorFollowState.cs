@@ -18,6 +18,9 @@ public class WarriorFollowState : StateMachineBehaviour
 
         attackController?.SetFollowMaterial();
 
+        animator.SetBool("isMove", false);
+        animator.SetBool("isIdle", false);
+
         if (agent != null)
         {
             agent.isStopped = false;
@@ -65,6 +68,7 @@ public class WarriorFollowState : StateMachineBehaviour
 
             if (distanceToTarget <= stopDistance + ArriveBuffer)
             {
+                Debug.Log("Enter Attack aRange");
                 EnterAttackRange(animator);
             }
         }
@@ -120,6 +124,8 @@ public class WarriorFollowState : StateMachineBehaviour
         agent.isStopped = true;
         agent.ResetPath();
         agent.velocity = Vector3.zero;
+        animator.SetBool("isMove", false);
+        animator.SetBool("isIdle", false);
         animator.SetBool("isAttacking", true);
     }
 }
