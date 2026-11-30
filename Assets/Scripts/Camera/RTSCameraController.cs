@@ -26,12 +26,20 @@ public class RTSCameraController : MonoBehaviour
     public Texture2D cursorArrowLeft;
     public Texture2D cursorArrowRight;
 
+    [Header("Zoom")]
+    [SerializeField] private bool enableZoom = true;
+    [SerializeField] private float zoomSpeed = 5f;
+    [SerializeField] private float minZoom = 2.5f;
+    [SerializeField] private float maxZoom = 80f;
+
     private Vector3 newPosition;
     private Vector3 dragStartPosition;
     private Vector3 dragCurrentPosition;
+    private float targetZoom;
     private float movementSpeed;
     private bool isCursorSet;
     private CursorArrow currentCursor = CursorArrow.DEFAULT;
+    private Camera cam;
 
     private enum CursorArrow
     {
@@ -47,6 +55,18 @@ public class RTSCameraController : MonoBehaviour
         instance = this;
         newPosition = transform.position;
         movementSpeed = normalSpeed;
+
+        cam = Camera.main;
+        if (cameraTransform == null && cam != null)
+        {
+            cameraTransform = cam.transform;
+        }
+
+        if (cam != null)
+        {
+            targetZoom = cam.orthographic ? cam.orthographicSize : cam.fieldOfView;
+            targetZoom = Mathf.Clamp(targetZoom, minZoom, maxZoom);
+        }
     }
 
     private void Update()
@@ -59,6 +79,8 @@ public class RTSCameraController : MonoBehaviour
         {
             HandleCameraMovement();
         }
+
+        HandleZoom();
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -183,6 +205,47 @@ public class RTSCameraController : MonoBehaviour
         {
             dragCurrentPosition = current;
             newPosition = transform.position + dragStartPosition - dragCurrentPosition;
+        }
+    }
+
+    private void HandleZoom()
+    {
+        if (!enableZoom)
+        {
+            return;
+        }
+
+        if (cam == null)
+        {
+            cam = Camera.main;
+            if (cam == null)
+            {
+                return;
+            }
+
+            targetZoom = cam.orthographic ? cam.orthographicSize : cam.fieldOfView;
+            targetZoom = Mathf.Clamp(targetZoom, minZoom, maxZoom);
+        }
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        if (Mathf.Abs(scroll) > 0.001f)
+        {
+            targetZoom -= scroll * zoomSpeed;
+            targetZoom = Mathf.Clamp(targetZoom, minZoom, maxZoom);
+        }
+
+        if (cam.orthographic)
+        {
+            cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, targetZoom, Time.deltaTime * movementSensitivity);
+        }
+        else
+        {
+            cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetZoom, Time.deltaTime * movementSensitivity);
         }
     }
 
