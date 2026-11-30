@@ -53,7 +53,7 @@ MonoBehaviour:
     <buildDependency>k__BackingField: 01000000
     <benefits>k__BackingField: []
   - <Name>k__BackingField: Sawmill
-    <NameRus>k__BackingField: "\u041A\u0430\u043C\u0435\u043D\u043E\u043B\u043E\u043C\u043D\u044F"
+    <NameRus>k__BackingField: "\u041B\u0435\u0441\u043E\u043F\u0438\u043B\u043A\u0430"
     <ID>k__BackingField: 3
     <thisBuildingType>k__BackingField: 4
     <thisUnitType>k__BackingField: 0
@@ -66,7 +66,7 @@ MonoBehaviour:
     <buildDependency>k__BackingField: 01000000
     <benefits>k__BackingField: []
   - <Name>k__BackingField: Quarry
-    <NameRus>k__BackingField: "\u041B\u0435\u0441\u043E\u043F\u0438\u043B\u043A\u0430"
+    <NameRus>k__BackingField: "\u041A\u0430\u043C\u0435\u043D\u043E\u043B\u043E\u043C\u043D\u044F"
     <ID>k__BackingField: 4
     <thisBuildingType>k__BackingField: 5
     <thisUnitType>k__BackingField: 0

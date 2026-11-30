@@ -8,7 +8,7 @@ public class UnitMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float acceleration = 12f;
     [SerializeField] private float stoppingDistance = 0.2f;
-    [SerializeField] private float agentRadius = 0.6f;
+    [SerializeField] private float agentRadius = 0.15f;
     [SerializeField] private float turnSpeed = 360f;
 
     [Header("Input")]
@@ -119,6 +119,7 @@ public class UnitMovement : MonoBehaviour
 
         if (IsPointerOverEnemy(ray))
         {
+            Debug.Log(3);
             isCommandedToMove = false;
             return;
         }
@@ -151,12 +152,14 @@ public class UnitMovement : MonoBehaviour
 
         if (!agent.hasPath)
         {
+            Debug.Log(2);
             isCommandedToMove = false;
             return;
         }
 
         if (agent.remainingDistance <= agent.stoppingDistance)
         {
+            Debug.Log(1);
             isCommandedToMove = false;
             agent.isStopped = true;
             agent.ResetPath();
