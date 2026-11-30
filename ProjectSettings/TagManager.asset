@@ -4,7 +4,12 @@
 TagManager:
   serializedVersion: 3
   tags:
+  - Unit
   - Enemy
+  - Tree
+  - Stone
+  - Spearman
+  - Building
   layers:
   - Default
   - TransparentFX
@@ -15,7 +20,7 @@ TagManager:
   - Ground
   - Clickable
   - Attackable
-  - 
+  - Node
   - 
   - 
   - 

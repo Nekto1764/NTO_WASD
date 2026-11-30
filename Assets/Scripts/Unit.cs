@@ -1,39 +1,78 @@
 using UnityEngine;
 
-public class Unit : MonoBehaviour
+public class Unit : MonoBehaviour, IDamageable
 {
-    private float unitHealth;
     public float unitMaxHealth;
-
+    public float currentHealth;
     public HealthTracker healthTracker;
-    
-    void Start()
-    {
-        UnitSelectionManager.Instance.allUnitsList.Add(gameObject);
+    public bool isGatherer = false;
 
-        unitHealth = unitMaxHealth;
-        UpdateHealthUI();
+    public bool IsDead { get; private set; }
+
+    private void Start()
+    {
+        Register();
+        currentHealth = unitMaxHealth;
+        RefreshHealthUI();
     }
 
     private void OnDestroy()
     {
-        UnitSelectionManager.Instance.allUnitsList.Remove(gameObject);
+        Unregister();
     }
 
-    internal void TakeDamage(int damageToInflict)
+    public void TakeDamage(int amount)
     {
-        unitHealth -= damageToInflict;
-        UpdateHealthUI();
+        if (IsDead) return;
+
+        currentHealth -= amount;
+        RefreshHealthUI();
     }
 
-    private void UpdateHealthUI()
+    private void Register()
     {
-        healthTracker.UpdateSliderValue(unitHealth, unitMaxHealth);
-
-        if (unitHealth <= 0)
+        if (UnitSelectionManager.Instance != null)
         {
-            //
-            Destroy(gameObject);
+            if (!isGatherer)
+            {
+                AttackController attackController = gameObject.GetComponent<AttackController>();
+                
+                if (attackController.isPlayer)
+                {
+                    UnitSelectionManager.Instance.allUnitsList.Add(gameObject);
+                }
+            }
         }
+    }
+
+    private void Unregister()
+    {
+        if (UnitSelectionManager.Instance != null)
+        {
+            if (!isGatherer)
+            {
+                UnitSelectionManager.Instance.allUnitsList.Remove(gameObject);
+            }
+        }
+    }
+
+    private void RefreshHealthUI()
+    {
+        if (healthTracker != null)
+        {
+            healthTracker.UpdateSliderValue(currentHealth, unitMaxHealth);
+        }
+
+        if (!IsDead && currentHealth <= 0f)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        IsDead = true;
+        Unregister();
+        Destroy(gameObject);
     }
 }
