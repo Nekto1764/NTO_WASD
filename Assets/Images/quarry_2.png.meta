@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3aaa139f22a8b4149b7ddfbcdcf26a8b
+guid: 616c43b0768934341936f57c73b1b4ac
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2227013682443029248
-    second: sawmill_0
+      213: 2903582152153794998
+    second: quarry_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sawmill_0
+      name: quarry_2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 512
-        height: 512
+        width: 40
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00b83fb1521f7ee10800000000000000
-      internalID: 2227013682443029248
+      spriteID: 6b98a4365989b4820800000000000000
+      internalID: 2903582152153794998
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sawmill_0: 2227013682443029248
+      quarry_2_0: 2903582152153794998
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

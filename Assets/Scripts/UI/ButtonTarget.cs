@@ -31,6 +31,8 @@ public class ButtonTarget : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     private void OnButtonHover()
     {
         string infoText = "";
+        
+        infoText += database.objectsData[buySlot.databaseItemID].NameRus + "\n";
 
         foreach (BuildRequirement req in database.objectsData[buySlot.databaseItemID].resourceRequirements){
             infoText += $"[{req.resource}] {req.amount}" + "\n";

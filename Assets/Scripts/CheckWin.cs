@@ -20,22 +20,22 @@ public class CheckWin : MonoBehaviour
         {
             infoText += $"- Вражеское здание 1" + "\n";
         }
-        // if (build2)
-        // {
-        //     infoText += $"- Вражеское здание 2" + "\n";
-        // }
-        // if (build3)
-        // {
-        //     infoText += $"- Вражеское здание 3" + "\n";
-        // }
-        // if (build4)
-        // {
-        //     infoText += $"- Вражеское здание 4" + "\n";
-        // }
+        if (build2)
+        {
+            infoText += $"- Вражеское здание 2" + "\n";
+        }
+        if (build3)
+        {
+            infoText += $"- Вражеское здание 3" + "\n";
+        }
+        if (build4)
+        {
+            infoText += $"- Вражеское здание 4" + "\n";
+        }
 
         toWin.text = infoText;
 
-        if (build1 == null) //  && build2 == null && build3 == null && build4 == null
+        if (build1 == null && build2 == null && build3 == null && build4 == null)
         {
             canvasWin.SetActive(true);
         }   

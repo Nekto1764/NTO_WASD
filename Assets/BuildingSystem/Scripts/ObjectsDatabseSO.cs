@@ -45,6 +45,9 @@ public class ObjectData
     public string Name { get; private set; }
 
     [field: SerializeField]
+    public string NameRus { get; private set; }
+
+    [field: SerializeField]
     public int ID { get; private set; }
 
     [field: SerializeField]

@@ -1,4 +1,3 @@
-using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -84,13 +83,18 @@ public class AttackController : MonoBehaviour
     // Вызывается, когда по этому юниту нанесли удар
     public void OnAttackedBy(Transform attacker)
     {
+        Debug.Log("Ой");
         if (attacker == null) return;
+        Debug.Log("1");
         if (selfUnit != null && selfUnit.IsDead) return;
+        Debug.Log("2");
 
-        bool isRunningAway = unitMovement != null && unitMovement.isCommandedToMove;
-        if (targetToAttack == null && !isRunningAway)
+        // bool isRunningAway = unitMovement != null && unitMovement.isCommandedToMove;
+        if (targetToAttack == null)
         {
+            Debug.Log("3.1");
             SetTarget(attacker);
+            Debug.Log("3.2");
         }
     }
 

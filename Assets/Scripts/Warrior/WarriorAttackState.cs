@@ -17,7 +17,7 @@ public class WarriorAttackState : StateMachineBehaviour
         agent = animator.GetComponent<NavMeshAgent>();
         attackController = animator.GetComponent<AttackController>();
 
-        if (agent != null)
+        if (agent != null && agent.isActiveAndEnabled)
         {
             agent.isStopped = true;
             agent.ResetPath();

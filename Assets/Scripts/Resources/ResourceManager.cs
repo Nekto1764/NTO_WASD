@@ -111,9 +111,9 @@ public class ResourceManager : MonoBehaviour
 
     private void UpdateUI()
     {
-        woodUI.text = $"[Wood] {wood}";
-        stoneUI.text = $"[Stone] {stone}";
-        populationUI.text = $"{population} [Population]";
+        woodUI.text = $"{wood}";
+        stoneUI.text = $"{stone}";
+        populationUI.text = $"0/{population}";
     }
 
     public int GetWood()
