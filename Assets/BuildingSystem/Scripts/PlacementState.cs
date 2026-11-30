@@ -48,6 +48,7 @@ public class PlacementState : IBuildingState
         bool placementValidity = CheckPlacementValidity(gridPosition, selectedObjectIndex);
         if (placementValidity == false)
         {
+            AudioManager.Instance?.PlayUiError();
             return;
         }
 
@@ -66,6 +67,7 @@ public class PlacementState : IBuildingState
             index);
 
         previewSystem.UpdatePosition(grid.CellToWorld(gridPosition), false);
+        AudioManager.Instance?.PlayBuildPlace();
     }
 
     private bool CheckPlacementValidity(Vector3Int gridPosition, int selectedObjectIndex)

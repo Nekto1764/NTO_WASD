@@ -95,6 +95,8 @@ public class UnitSelectionManager : MonoBehaviour
             AttackController controller = unit != null ? unit.GetComponent<AttackController>() : null;
             controller?.SetTarget(enemyTarget);
         }
+
+        AudioManager.Instance?.PlayUnitCommand();
     }
 
     private void IssueMoveOrder(Vector3 destination)
@@ -116,6 +118,8 @@ public class UnitSelectionManager : MonoBehaviour
             if (!movement.enabled) movement.enabled = true;
             movement.CommandMoveTo(destination);
         }
+
+        AudioManager.Instance?.PlayUnitCommand();
     }
 
     private void UpdateAttackCursor()

@@ -73,6 +73,20 @@ public class Unit : MonoBehaviour, IDamageable
     {
         IsDead = true;
         Unregister();
+
+        if (AudioManager.Instance != null)
+        {
+            AttackController attackController = GetComponent<AttackController>();
+            if (attackController != null && !attackController.isPlayer)
+            {
+                AudioManager.Instance.PlayEnemyDeath();
+            }
+            else
+            {
+                AudioManager.Instance.PlayUnitDeath();
+            }
+        }
+
         Destroy(gameObject);
     }
 }
