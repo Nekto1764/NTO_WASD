@@ -8,8 +8,10 @@ public class HighlightingBuildings : MonoBehaviour
     [SerializeField] private PlacementSystem placementSystem;
 
     public GameObject BuyingSystem;
-    public GameObject Actions;
     public GameObject Barrack;
+    public GameObject Sawmill;
+    public GameObject Quarry;
+    public GameObject ResidentialBuilding;
     public GridData selectedData;
 
     public int gameObjectIndex = -1;
@@ -27,18 +29,36 @@ public class HighlightingBuildings : MonoBehaviour
                     OnAction();
                 }
             }
-            else if (Actions.activeInHierarchy)
+            else if (Barrack.activeInHierarchy)
             {
-                bool isHovered = Actions.GetComponent<IsHovered>().isHovered;
+                bool isHovered = Barrack.GetComponent<IsHovered>().isHovered;
 
                 if (!isHovered)
                 {
                     OnAction();
                 }
             }
-            else if (Barrack.activeInHierarchy)
+            else if (Sawmill.activeInHierarchy)
             {
-                bool isHovered = Barrack.GetComponent<IsHovered>().isHovered;
+                bool isHovered = Sawmill.GetComponent<IsHovered>().isHovered;
+
+                if (!isHovered)
+                {
+                    OnAction();
+                }
+            }
+            else if (Quarry.activeInHierarchy)
+            {
+                bool isHovered = Quarry.GetComponent<IsHovered>().isHovered;
+
+                if (!isHovered)
+                {
+                    OnAction();
+                }
+            }
+            else if (ResidentialBuilding.activeInHierarchy)
+            {
+                bool isHovered = ResidentialBuilding.GetComponent<IsHovered>().isHovered;
 
                 if (!isHovered)
                 {
@@ -62,8 +82,10 @@ public class HighlightingBuildings : MonoBehaviour
 
         if (selectedData == null)
         {
-            Actions.SetActive(false);
             Barrack.SetActive(false);
+            Sawmill.SetActive(false);
+            Quarry.SetActive(false);
+            ResidentialBuilding.SetActive(false);
 
             BuyingSystem.SetActive(true);
         }
@@ -82,20 +104,42 @@ public class HighlightingBuildings : MonoBehaviour
                 if (selectedBuildingType == BuildingType.Barrack)
                 {
                     Barrack.SetActive(true);
-
+                    Sawmill.SetActive(false);
+                    Quarry.SetActive(false);
+                    ResidentialBuilding.SetActive(false);
                     BuyingSystem.SetActive(false);
-                    Actions.SetActive(false);
                 }
                 else if (selectedBuildingType == BuildingType.TownHall)
                 {
-                    
-                }
-                else
-                {
-                    Actions.SetActive(true);
-
-                    BuyingSystem.SetActive(false);
                     Barrack.SetActive(false);
+                    Sawmill.SetActive(false);
+                    Quarry.SetActive(false);
+                    ResidentialBuilding.SetActive(false);
+                    BuyingSystem.SetActive(true);
+                }
+                else if (selectedBuildingType == BuildingType.Sawmill)
+                {
+                    Barrack.SetActive(false);
+                    Sawmill.SetActive(true);
+                    Quarry.SetActive(false);
+                    ResidentialBuilding.SetActive(false);
+                    BuyingSystem.SetActive(false);
+                }
+                else if (selectedBuildingType == BuildingType.Quarry)
+                {
+                    Barrack.SetActive(false);
+                    Sawmill.SetActive(false);
+                    Quarry.SetActive(true);
+                    ResidentialBuilding.SetActive(false);
+                    BuyingSystem.SetActive(false);
+                }
+                else if (selectedBuildingType == BuildingType.ResidentialBuilding)
+                {
+                    Barrack.SetActive(false);
+                    Sawmill.SetActive(false);
+                    Quarry.SetActive(false);
+                    ResidentialBuilding.SetActive(true);
+                    BuyingSystem.SetActive(false);
                 }
             }
             else

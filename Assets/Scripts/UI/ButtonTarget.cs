@@ -8,7 +8,7 @@ public class ButtonTarget : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     private Button button;
     private BuySlot buySlot;
 
-    public TextMeshProUGUI info;
+    public Transform info;
 
     public ObjectsDatabaseSO database;
 
@@ -28,21 +28,53 @@ public class ButtonTarget : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         OnButtonExit();
     }
 
-    private void OnButtonHover()
+    public void OnButtonHover()
     {
-        string infoText = "";
-        
-        infoText += database.objectsData[buySlot.databaseItemID].NameRus + "\n";
+        info.GetChild(0).GetComponent<TextMeshProUGUI>().text = database.objectsData[buySlot.databaseItemID].NameRus;
 
-        foreach (BuildRequirement req in database.objectsData[buySlot.databaseItemID].resourceRequirements){
-            infoText += $"[{req.resource}] {req.amount}" + "\n";
+        int i = 1;
+        string resourceRus = "";
+
+        foreach (BuildRequirement req in database.objectsData[buySlot.databaseItemID].resourceRequirements)
+        {
+            switch (req.resource)
+            {
+                case ResourceType.Stone:
+                    resourceRus = "Камень:";
+                    break;
+                case ResourceType.Wood:
+                    resourceRus = "Дерево:";
+                    break;
+                case ResourceType.Population:
+                    resourceRus = "Население:";
+                    break;
+            }
+            info.GetChild(i).GetComponent<TextMeshProUGUI>().text = $"{resourceRus} {req.amount}";
+            if (req.amount <= ResourceManager.Instance.GetResourceAmount(req.resource))
+            {
+                info.GetChild(i).GetComponent<TextMeshProUGUI>().color = Color.green;
+            }
+            else
+            {
+                info.GetChild(i).GetComponent<TextMeshProUGUI>().color = Color.red;
+            }
+            i += 1;
         }
+        // string infoText = "";
+        
+        // infoText += database.objectsData[buySlot.databaseItemID].NameRus + "\n";
 
-        info.text = infoText;
+        // foreach (BuildRequirement req in database.objectsData[buySlot.databaseItemID].resourceRequirements){
+        //     infoText += $"[{req.resource}] {req.amount}" + "\n";
+        // }
+
+        // info.text = infoText;
     }
 
     private void OnButtonExit()
     {
-        info.text = "";
+        info.GetChild(0).GetComponent<TextMeshProUGUI>().text = "";
+        info.GetChild(1).GetComponent<TextMeshProUGUI>().text = "";
+        info.GetChild(2).GetComponent<TextMeshProUGUI>().text = "";
     }
 }

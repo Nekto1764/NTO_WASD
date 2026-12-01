@@ -76,6 +76,8 @@ MonoBehaviour:
     <resourceRequirements>k__BackingField:
     - resource: 1
       amount: 50
+    - resource: 3
+      amount: 1
     <buildDependency>k__BackingField: 01000000
     <benefits>k__BackingField: []
   - <Name>k__BackingField: Spearman

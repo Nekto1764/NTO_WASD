@@ -43,8 +43,11 @@ public class RemovingBuilding : MonoBehaviour
         highlightingBuildings.selectedData.RemoveObjectAt(gridPosition);
         placementSystem.objectPlacer.RemoveObjectAt(highlightingBuildings.gameObjectIndex);
 
-        highlightingBuildings.Actions.SetActive(false);
         highlightingBuildings.Barrack.SetActive(false);
+        highlightingBuildings.Sawmill.SetActive(false);
+        highlightingBuildings.Quarry.SetActive(false);
+        highlightingBuildings.ResidentialBuilding.SetActive(false);
+
         highlightingBuildings.BuyingSystem.SetActive(true);
     }
 }

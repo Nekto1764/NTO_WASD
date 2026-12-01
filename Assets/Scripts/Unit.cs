@@ -92,6 +92,7 @@ public class Unit : MonoBehaviour, IDamageable
             }
             else
             {
+                ResourceManager.Instance.IncreaseResource(ResourceType.Population, 1);
                 AudioManager.Instance.PlayUnitDeath();
             }
         }

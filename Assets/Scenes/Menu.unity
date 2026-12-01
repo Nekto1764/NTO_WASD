@@ -2188,6 +2188,7 @@ MonoBehaviour:
   zoomSpeed: 5
   minZoom: 2.5
   maxZoom: 80
+  newPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &484862873
 GameObject:
   m_ObjectHideFlags: 0
@@ -2380,6 +2381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RemovingBuilding
   placementSystem: {fileID: 1715544217}
   highlightingBuildings: {fileID: 155575816}
+  database: {fileID: 0}
 --- !u!114 &524218642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3654,8 +3656,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u0418\u0433\u0440\u0430\u0442\u044C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 33fa6b68cc8c6c344bb38cd7b48b8b0d, type: 2}
+  m_sharedMaterial: {fileID: -6165918556018422300, guid: 33fa6b68cc8c6c344bb38cd7b48b8b0d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3925,8 +3927,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: " \u0412\u044B\u0445\u043E\u0434"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 33fa6b68cc8c6c344bb38cd7b48b8b0d, type: 2}
+  m_sharedMaterial: {fileID: -6165918556018422300, guid: 33fa6b68cc8c6c344bb38cd7b48b8b0d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4379,8 +4381,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 33fa6b68cc8c6c344bb38cd7b48b8b0d, type: 2}
+  m_sharedMaterial: {fileID: -6165918556018422300, guid: 33fa6b68cc8c6c344bb38cd7b48b8b0d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4678,8 +4680,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: swamp wars
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 47da0213b3e24d94bbdfa388778ea161, type: 2}
+  m_sharedMaterial: {fileID: 9075414737674283170, guid: 47da0213b3e24d94bbdfa388778ea161, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6361,6 +6363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RemovingBuilding
   placementSystem: {fileID: 1715544217}
   highlightingBuildings: {fileID: 155575816}
+  database: {fileID: 0}
 --- !u!1 &1402437792
 GameObject:
   m_ObjectHideFlags: 0

@@ -109,7 +109,7 @@ public class ResourceManager : MonoBehaviour
         OnResourceChanged -= UpdateUI;
     }
 
-    private void UpdateUI()
+    public void UpdateUI()
     {
         woodUI.text = $"{wood}";
         stoneUI.text = $"{stone}";
