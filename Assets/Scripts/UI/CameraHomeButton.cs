@@ -5,6 +5,7 @@ public class CameraHomeButton : MonoBehaviour, IPointerClickHandler
 {
     public RTSCameraController cameraController;
     public Vector3 homePosition = new Vector3(0f, 8f, 230f);
+    public float homeZoom = 7f;
 
     private void Start()
     {
@@ -16,6 +17,11 @@ public class CameraHomeButton : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        GoHome();
+    }
+
+    public void GoHome()
+    {
         if (cameraController == null)
         {
             cameraController = FindFirstObjectByType<RTSCameraController>();
@@ -26,7 +32,6 @@ public class CameraHomeButton : MonoBehaviour, IPointerClickHandler
             return;
         }
 
-        cameraController.followTransform = null;
-        cameraController.newPosition = homePosition;
+        cameraController.MoveToHome(homePosition, homeZoom);
     }
 }
