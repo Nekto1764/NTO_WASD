@@ -239,7 +239,6 @@ public class RTSCameraController : MonoBehaviour
 
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
-            UpdateCameraTilt();
             return;
         }
 
@@ -250,37 +249,14 @@ public class RTSCameraController : MonoBehaviour
             targetZoom = Mathf.Clamp(targetZoom, minZoom, maxZoom);
         }
 
-        float currentZoom = cam.orthographic ? cam.orthographicSize : cam.fieldOfView;
-        float newZoom = Mathf.Lerp(currentZoom, targetZoom, Time.deltaTime * movementSensitivity);
-
         if (cam.orthographic)
         {
-            cam.orthographicSize = newZoom;
+            cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, targetZoom, Time.deltaTime * movementSensitivity);
         }
         else
         {
-            cam.fieldOfView = newZoom;
+            cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetZoom, Time.deltaTime * movementSensitivity);
         }
-
-        UpdateCameraTilt();
-    }
-
-    private void UpdateCameraTilt()
-    {
-        if (cam == null)
-        {
-            return;
-        }
-
-        float zoomValue = cam.orthographic ? cam.orthographicSize : cam.fieldOfView;
-        float targetX = zoomValue < 5f ? 10f : 30f;
-
-        Vector3 euler = cam.transform.localEulerAngles;
-        float currentX = euler.x;
-        if (currentX > 180f) currentX -= 360f;
-
-        float nextX = Mathf.Lerp(currentX, targetX, Time.deltaTime * movementSensitivity);
-        cam.transform.localEulerAngles = new Vector3(nextX, euler.y, euler.z);
     }
 
     private bool TryGetMouseGroundPosition(out Vector3 position)
