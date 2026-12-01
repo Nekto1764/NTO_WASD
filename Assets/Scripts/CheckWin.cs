@@ -94,23 +94,10 @@ public class CheckWin : MonoBehaviour
         bool hasBarrack = HasBuilding(BuildingType.Barrack);
         bool hasHouse = HasBuilding(BuildingType.ResidentialBuilding);
         bool resourcesOk = gainedWood >= 10 && gainedStone >= 10;
+        bool peopleOk = GetPeopleCount() >= 15;
+        bool armyOk = GetArmyCount() >= 5;
 
-        int population = 0;
-        if (ResourceManager.Instance != null)
-        {
-            population = ResourceManager.Instance.GetResourceAmount(ResourceType.Population);
-        }
-
-        int army = 0;
-        if (UnitSelectionManager.Instance != null)
-        {
-            army = UnitSelectionManager.Instance.allUnitsList.Count;
-        }
-
-        bool populationOk = population >= 15;
-        bool armyOk = army >= 5;
-
-        return hasSawmill && hasQuarry && hasBarrack && hasHouse && resourcesOk && populationOk && armyOk;
+        return hasSawmill && hasQuarry && hasBarrack && hasHouse && resourcesOk && peopleOk && armyOk;
     }
 
     private bool HasBuilding(BuildingType type)
@@ -118,63 +105,112 @@ public class CheckWin : MonoBehaviour
         return ResourceManager.Instance != null && ResourceManager.Instance.allExistiongBuildings.Contains(type);
     }
 
-    private string BuildBasicObjectivesText()
+    private int GetPeopleCount()
     {
-        string text = "Задания:\n";
-        text += TaskLine(HasBuilding(BuildingType.Sawmill), "Построить лесопилку");
-        text += TaskLine(HasBuilding(BuildingType.Quarry), "Построить каменоломню");
-        text += TaskLine(HasBuilding(BuildingType.Barrack), "Построить казарму");
-        text += TaskLine(HasBuilding(BuildingType.ResidentialBuilding), "Построить дом");
-        text += TaskLine(gainedWood >= 10 && gainedStone >= 10, "Добыть дерево и камень: " + Mathf.Min(gainedWood, 10) + "/10, " + Mathf.Min(gainedStone, 10) + "/10");
+        int people = 0;
 
-        int population = 0;
-        if (ResourceManager.Instance != null)
-        {
-            population = ResourceManager.Instance.GetResourceAmount(ResourceType.Population);
-        }
-        text += TaskLine(population >= 15, "Население: " + population + "/15");
-
-        int army = 0;
         if (UnitSelectionManager.Instance != null)
         {
-            army = UnitSelectionManager.Instance.allUnitsList.Count;
+            foreach (GameObject unit in UnitSelectionManager.Instance.allUnitsList)
+            {
+                if (unit != null)
+                {
+                    people++;
+                }
+            }
         }
-        text += TaskLine(army >= 5, "Армия: " + army + "/5");
+
+        Gatherer[] gatherers = FindObjectsByType<Gatherer>(FindObjectsSortMode.None);
+        people += gatherers.Length;
+
+        return people;
+    }
+
+    private int GetArmyCount()
+    {
+        int army = 0;
+
+        if (UnitSelectionManager.Instance != null)
+        {
+            foreach (GameObject unit in UnitSelectionManager.Instance.allUnitsList)
+            {
+                if (unit == null)
+                {
+                    continue;
+                }
+
+                Unit unitComp = unit.GetComponent<Unit>();
+                if (unitComp != null && !unitComp.isGatherer)
+                {
+                    army++;
+                }
+            }
+        }
+
+        return army;
+    }
+
+    private string BuildBasicObjectivesText()
+    {
+        string text = "Задания 1/2\n\n";
+
+        if (!HasBuilding(BuildingType.Sawmill))
+        {
+            text += "- Построить лесопилку\n";
+        }
+        if (!HasBuilding(BuildingType.Quarry))
+        {
+            text += "- Построить каменоломню\n";
+        }
+        if (!HasBuilding(BuildingType.Barrack))
+        {
+            text += "- Построить казарму\n";
+        }
+        if (!HasBuilding(BuildingType.ResidentialBuilding))
+        {
+            text += "- Построить дом\n";
+        }
+        if (gainedWood < 10 || gainedStone < 10)
+        {
+            text += "- Добыть дерево и камень: " + Mathf.Min(gainedWood, 10) + "/10, " + Mathf.Min(gainedStone, 10) + "/10\n";
+        }
+
+        int people = GetPeopleCount();
+        if (people < 15)
+        {
+            text += "- Население: " + people + "/15\n";
+        }
+
+        int army = GetArmyCount();
+        if (army < 5)
+        {
+            text += "- Армия: " + army + "/5\n";
+        }
 
         return text;
     }
 
     private string BuildEnemyObjectivesText()
     {
-        string infoText = "Цель: Уничтожить все здания противника\n\n";
+        string infoText = "Задания 2/2\n\n";
 
         if (build1)
         {
-            infoText += "- Вражеское здание 1\n";
+            infoText += "- Уничтожить вражеское здание 1\n";
         }
         if (build2)
         {
-            infoText += "- Вражеское здание 2\n";
+            infoText += "- Уничтожить вражеское здание 2\n";
         }
         if (build3)
         {
-            infoText += "- Вражеское здание 3\n";
+            infoText += "- Уничтожить вражеское здание 3\n";
         }
         if (build4)
         {
-            infoText += "- Вражеское здание 4\n";
+            infoText += "- Уничтожить вражеское здание 4\n";
         }
 
         return infoText;
-    }
-
-    private string TaskLine(bool done, string text)
-    {
-        if (done)
-        {
-            return "[x] " + text + "\n";
-        }
-
-        return "[ ] " + text + "\n";
     }
 }
