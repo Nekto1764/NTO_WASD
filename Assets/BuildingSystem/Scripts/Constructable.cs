@@ -79,6 +79,10 @@ public class Constructable : MonoBehaviour, IDamageable
         }
         if (buildingType == BuildingType.Sawmill)
         {
+            if (Tutorial.Instance.wheelMovementCompleted)
+            {
+                Tutorial.Instance.firstSawmillCompleted = true;
+            }
             GameObject prefab = Resources.Load<GameObject>("Gatherer");
 
             if (prefab != null)
@@ -95,6 +99,10 @@ public class Constructable : MonoBehaviour, IDamageable
         }
         else if (buildingType == BuildingType.Quarry)
         {
+            if (Tutorial.Instance.firstResidentialBuilding)
+            {
+                Tutorial.Instance.firstQuarryCompleted = true;
+            }
             GameObject prefab = Resources.Load<GameObject>("Gatherer");
 
             if (prefab != null)
@@ -111,7 +119,18 @@ public class Constructable : MonoBehaviour, IDamageable
         }
         else if (buildingType == BuildingType.ResidentialBuilding)
         {
+            if (Tutorial.Instance.firstAccumulationWoodCompleted)
+            {
+                Tutorial.Instance.firstResidentialBuilding = true;
+            }
             ResourceManager.Instance.IncreaseResource(ResourceType.Population, 2);
+        }
+        else if (buildingType == BuildingType.Barrack)
+        {
+            if (Tutorial.Instance.secondAccumulationResources)
+            {
+                Tutorial.Instance.firstConstructionBarrack = true;
+            }
         }
     }
 

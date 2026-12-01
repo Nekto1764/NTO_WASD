@@ -8,11 +8,13 @@ public class MenuManager : MonoBehaviour
 
     public void ToMenu()
     {
+        Time.timeScale = 1f;
         LoadScene(menuScene);
     }
 
     public void ToGame()
     {
+        Time.timeScale = 1f;
         LoadScene(gameScene);
     }
 

@@ -68,7 +68,7 @@ public class WarriorFollowState : StateMachineBehaviour
 
             if (distanceToTarget <= stopDistance + ArriveBuffer)
             {
-                Debug.Log("Enter Attack aRange");
+                // Debug.Log("Enter Attack aRange");
                 EnterAttackRange(animator);
             }
         }

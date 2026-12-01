@@ -152,6 +152,11 @@ public class Gatherer : MonoBehaviour
             yield return null;
         }
 
+        if (Tutorial.Instance.firstSawmillCompleted)
+        {
+            Tutorial.Instance.firstWoodComplete = true;
+        }
+
         HandleResourcesDeposit(tempCapacity, currentResourceType);
 
         isDepositing = false;

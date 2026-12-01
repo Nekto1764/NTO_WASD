@@ -5,7 +5,6 @@ public class CheckWin : MonoBehaviour
 {
     public GameObject build1;
 
-    public TextMeshProUGUI toWin;
     public GameObject canvasWin;
 
     private int gainedWood;
@@ -58,27 +57,11 @@ public class CheckWin : MonoBehaviour
 
     private void Update()
     {
-        if (!basicsDone)
-        {
-            basicsDone = AreBasicTasksDone();
-        }
-
-        if (toWin != null)
-        {
-            if (basicsDone)
-            {
-                toWin.text = BuildEnemyObjectivesText();
-            }
-            else
-            {
-                toWin.text = BuildBasicObjectivesText();
-            }
-        }
-
-        if (basicsDone && build1 == null)
+        if (build1 == null)
         {
             if (canvasWin != null)
             {
+                Time.timeScale = 0f;
                 canvasWin.SetActive(true);
             }
         }

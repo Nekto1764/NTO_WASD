@@ -59,12 +59,16 @@ public class AttackController : MonoBehaviour
     {
         if (IsDeadTarget(newTarget)) return;
 
+        if (Tutorial.Instance.firstAccumulationUnits)
+        {
+            Tutorial.Instance.firstBattle = true;
+        }
+
         targetToAttack = newTarget;
         wasAttackingTarget = newTarget != null;
 
         if (unitMovement != null)
         {
-            Debug.Log(4);
             unitMovement.isCommandedToMove = false;
         }
 

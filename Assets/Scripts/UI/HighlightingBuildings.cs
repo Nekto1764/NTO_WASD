@@ -149,4 +149,14 @@ public class HighlightingBuildings : MonoBehaviour
             }
         }
     }
+
+    public void BackToBuySystem()
+    {
+        Barrack.SetActive(false);
+        Sawmill.SetActive(false);
+        Quarry.SetActive(false);
+        ResidentialBuilding.SetActive(false);
+
+        BuyingSystem.SetActive(true);
+    }
 }

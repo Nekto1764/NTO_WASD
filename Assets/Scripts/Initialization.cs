@@ -20,6 +20,8 @@ public class Initialization : MonoBehaviour
         // gameObject.transform.Find("EnemyPointer");
         checkWin.build1 = gameObject;
 
+        ResourceManager.Instance.DecreaseResource(ResourceType.Population, 2);
+
         // placementSystem.PlaceStructureTo(new Vector3Int(-25, 0, 35), 1);
 
         // gameObjectIndex = placementSystem.floorData.GetRepresentationIndex(new Vector3Int(-25, 0, 35));

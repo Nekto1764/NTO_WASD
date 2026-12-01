@@ -199,12 +199,14 @@ public class RTSCameraController : MonoBehaviour
         if (Input.GetMouseButtonDown(2) && TryGetMouseGroundPosition(out Vector3 start))
         {
             dragStartPosition = start;
+            Tutorial.Instance.wheelMovementCompleted = true;
         }
 
         if (Input.GetMouseButton(2) && TryGetMouseGroundPosition(out Vector3 current))
         {
             dragCurrentPosition = current;
             newPosition = transform.position + dragStartPosition - dragCurrentPosition;
+            Tutorial.Instance.wheelMovementCompleted = true;
         }
     }
 

@@ -30,6 +30,12 @@ public class ButtonTarget : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void OnButtonHover()
     {
+        if (button.GetComponent<BuySlot>() == null)
+        {
+            info.GetChild(0).GetComponent<TextMeshProUGUI>().text = button.name;
+            return;
+        }
+
         info.GetChild(0).GetComponent<TextMeshProUGUI>().text = database.objectsData[buySlot.databaseItemID].NameRus;
 
         int i = 1;

@@ -15,6 +15,6 @@ public class EnemyPointer : MonoBehaviour
     {
         Vector3 fromPlayerToEnemy = transform.position - playerTransform.position;
         Ray ray = new Ray(playerTransform.position, fromPlayerToEnemy);
-        Debug.DrawRay(playerTransform.position, fromPlayerToEnemy);
+        // Debug.DrawRay(playerTransform.position, fromPlayerToEnemy);
     }
 }

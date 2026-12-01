@@ -49,7 +49,9 @@ MonoBehaviour:
     <Prefab>k__BackingField: {fileID: 6199442401702308644, guid: e725e8d1b9677884e94fb0423410ffd7, type: 3}
     <resourceRequirements>k__BackingField:
     - resource: 2
-      amount: 50
+      amount: 75
+    - resource: 1
+      amount: 25
     <buildDependency>k__BackingField: 01000000
     <benefits>k__BackingField: []
   - <Name>k__BackingField: Sawmill

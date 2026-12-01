@@ -28,9 +28,14 @@ public class BuySystem : MonoBehaviour
     
         ObjectData unitToTrain = database.GetObjectByID(databaseItemID);
 
+        if (Tutorial.Instance.firstConstructionBarrack)
+        {
+            Tutorial.Instance.firstUnit = true;
+        }
+
         if (unitToTrain.thisUnitType == UnitType.None)
         {
-            Debug.LogError("Forgot to assign a unit type");
+            // Debug.LogError("Forgot to assign a unit type");
         }
 
         InstantitateUnit(unitToTrain.Name, buildingID);
@@ -43,7 +48,7 @@ public class BuySystem : MonoBehaviour
 
         if (unitPrefab == null)
         {
-            Debug.LogWarning("-");
+            // Debug.LogWarning("-");
             return;
         }
 
