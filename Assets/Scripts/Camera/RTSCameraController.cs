@@ -32,7 +32,7 @@ public class RTSCameraController : MonoBehaviour
     [SerializeField] private float minZoom = 2.5f;
     [SerializeField] private float maxZoom = 80f;
 
-    private Vector3 newPosition;
+    public Vector3 newPosition;
     private Vector3 dragStartPosition;
     private Vector3 dragCurrentPosition;
     private float targetZoom;
