@@ -14528,6 +14528,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -14578,7 +14579,7 @@ Camera:
   far clip plane: 1000
   field of view: 60.6
   orthographic: 1
-  orthographic size: 7
+  orthographic size: 0.01
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -14663,6 +14664,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6704587904126611650, guid: 762c0316b7986b3449d92ae3d2179d3c, type: 3}
   m_PrefabInstance: {fileID: 1399708153}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetSize: 7
+  duration: 2
+
 --- !u!1001 &333906999
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -208,6 +208,16 @@ public class RTSCameraController : MonoBehaviour
         }
     }
 
+    public void SetZoomTarget(float value)
+    {
+        targetZoom = Mathf.Clamp(value, minZoom, maxZoom);
+        if (cam != null)
+        {
+            if (cam.orthographic) cam.orthographicSize = targetZoom;
+            else cam.fieldOfView = targetZoom;
+        }
+    }
+
     private void HandleZoom()
     {
         if (!enableZoom)
