@@ -30,7 +30,7 @@ public class RTSCameraController : MonoBehaviour
     [SerializeField] private bool enableZoom = true;
     [SerializeField] private float zoomSpeed = 5f;
     [SerializeField] private float minZoom = 2.5f;
-    [SerializeField] private float maxZoom = 80f;
+    [SerializeField] private float maxZoom = 10f;
 
     private Vector3 newPosition;
     private Vector3 dragStartPosition;

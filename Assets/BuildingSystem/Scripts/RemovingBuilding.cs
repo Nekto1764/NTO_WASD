@@ -5,6 +5,9 @@ public class RemovingBuilding : MonoBehaviour
     [SerializeField] PlacementSystem placementSystem;
 
     public HighlightingBuildings highlightingBuildings;
+    public ObjectsDatabaseSO database;
+
+    private int id;
 
     public void StartRemoving()
     {
@@ -13,7 +16,26 @@ public class RemovingBuilding : MonoBehaviour
         if (gameObject.GetComponent<Constructable>().joinedGatherer != null)
         {
             Destroy(gameObject.GetComponent<Constructable>().joinedGatherer.gameObject);
-            // Debug.Log("destroyed");
+        }
+
+        switch (gameObject.GetComponent<Constructable>().buildingType)
+        {
+            case BuildingType.Barrack:
+                id = 2;
+                break;
+            case BuildingType.Sawmill:
+                id = 3;
+                break;
+            case BuildingType.Quarry:
+                id = 4;
+                break;
+            case BuildingType.ResidentialBuilding:
+                id = 1;
+                break;
+        }
+
+        foreach (BuildRequirement req in database.objectsData[id].resourceRequirements){
+            ResourceManager.Instance.IncreaseResource(req.resource, req.amount);
         }
 
         Vector3Int gridPosition = placementSystem.grid.WorldToCell(gameObject.transform.position);

@@ -16,6 +16,15 @@ public class Unit : MonoBehaviour, IDamageable
         RefreshHealthUI();
     }
 
+    private void Update()
+    {
+        if (currentHealth/unitMaxHealth <= 0.8f)
+        {
+            currentHealth += 2*Time.deltaTime;
+            RefreshHealthUI();
+        }
+    }
+
     private void OnDestroy()
     {
         Unregister();

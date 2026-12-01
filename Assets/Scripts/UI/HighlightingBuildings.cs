@@ -86,6 +86,10 @@ public class HighlightingBuildings : MonoBehaviour
                     BuyingSystem.SetActive(false);
                     Actions.SetActive(false);
                 }
+                else if (selectedBuildingType == BuildingType.TownHall)
+                {
+                    
+                }
                 else
                 {
                     Actions.SetActive(true);

@@ -17,6 +17,7 @@ public class Initialization : MonoBehaviour
         GameObject gameObject = placementSystem.objectPlacer.placedGameObjects[gameObjectIndex];
         gameObject.tag = "Enemy";
         gameObject.GetComponent<Constructable>().isEnemy = true;
+        // gameObject.transform.Find("EnemyPointer");
         checkWin.build1 = gameObject;
 
         placementSystem.PlaceStructureTo(new Vector3Int(-25, 0, 35), 1);

@@ -23,7 +23,7 @@ public class ResourceManager : MonoBehaviour
 
     public int wood = 100;
     public int stone = 100;
-    public int population = 10;
+    public int population = 4;
 
     public int woodCoefficient = 2;
     public int stoneCoefficient = 2;
@@ -113,7 +113,7 @@ public class ResourceManager : MonoBehaviour
     {
         woodUI.text = $"{wood}";
         stoneUI.text = $"{stone}";
-        populationUI.text = $"0/{population}";
+        populationUI.text = $"{population}";
     }
 
     public int GetWood()
