@@ -218,13 +218,6 @@ public class RTSCameraController : MonoBehaviour
         }
     }
 
-    public void MoveToHome(Vector3 position, float zoom)
-    {
-        followTransform = null;
-        newPosition = position;
-        targetZoom = Mathf.Clamp(zoom, minZoom, maxZoom);
-    }
-
     private void HandleZoom()
     {
         if (!enableZoom)
