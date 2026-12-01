@@ -218,6 +218,11 @@ public class RTSCameraController : MonoBehaviour
         }
     }
 
+    public void MoveTo(Vector3 position)
+    {
+        newPosition = position;
+    }
+
     private void HandleZoom()
     {
         if (!enableZoom)
