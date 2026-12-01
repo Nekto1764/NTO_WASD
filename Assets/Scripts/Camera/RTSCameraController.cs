@@ -32,7 +32,7 @@ public class RTSCameraController : MonoBehaviour
     [SerializeField] private float minZoom = 2.5f;
     [SerializeField] private float maxZoom = 10f;
 
-    private Vector3 newPosition;
+    public Vector3 newPosition;
     private Vector3 dragStartPosition;
     private Vector3 dragCurrentPosition;
     private float targetZoom;
@@ -205,6 +205,16 @@ public class RTSCameraController : MonoBehaviour
         {
             dragCurrentPosition = current;
             newPosition = transform.position + dragStartPosition - dragCurrentPosition;
+        }
+    }
+
+    public void SetZoomTarget(float value)
+    {
+        targetZoom = Mathf.Clamp(value, minZoom, maxZoom);
+        if (cam != null)
+        {
+            if (cam.orthographic) cam.orthographicSize = targetZoom;
+            else cam.fieldOfView = targetZoom;
         }
     }
 

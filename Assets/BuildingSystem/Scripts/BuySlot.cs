@@ -41,6 +41,8 @@ public class BuySlot : MonoBehaviour
     {
         if (isAvaibale)
         {
+            AudioManager.Instance?.PlayUiClick();
+
             if (buySystem.IsDatabaseItemABuilding(databaseItemID))
             {
                 buySystem.placementSystem.StartPlacement(databaseItemID);
@@ -52,6 +54,10 @@ public class BuySlot : MonoBehaviour
                 myBuildSlotProgress.StartBuilding(trainingTime);
                 buySystem.StartUnitTraining(databaseItemID, highlightingBuildings.gameObjectIndex, trainingTime);
             }
+        }
+        else
+        {
+            AudioManager.Instance?.PlayUiError();
         }
     }
 

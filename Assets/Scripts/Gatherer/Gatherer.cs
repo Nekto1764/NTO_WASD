@@ -171,9 +171,11 @@ public class Gatherer : MonoBehaviour
         {
             case ResourceType.Wood:
                 ResourceManager.Instance.IncreaseResource(ResourceType.Wood, (int)tempCapacity*ResourceManager.Instance.woodCoefficient);
+                AudioManager.Instance?.PlayResourceDeposit();
                 return;
             case ResourceType.Stone:
                 ResourceManager.Instance.IncreaseResource(ResourceType.Stone, (int)tempCapacity*ResourceManager.Instance.stoneCoefficient);
+                AudioManager.Instance?.PlayResourceDeposit();
                 return;
         }
     }

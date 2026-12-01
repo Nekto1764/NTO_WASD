@@ -39,6 +39,8 @@ public class Constructable : MonoBehaviour, IDamageable
             ResourceManager.Instance.UpdateBuildingChanged(buildingType, false, buildPosition);
             IsDead = true;
 
+            AudioManager.Instance?.PlayBuildingDestroy();
+
             if (joinedGatherer != null)
             {
                 Destroy(joinedGatherer.gameObject);

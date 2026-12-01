@@ -39,5 +39,6 @@ public class BuildSlotProgress : MonoBehaviour
     private void OnBuildComplete()
     {
         gameObject.GetComponentInParent<Button>().interactable = true;
+        AudioManager.Instance?.PlayTrainComplete();
     }
 }

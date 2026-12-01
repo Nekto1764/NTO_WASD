@@ -8,16 +8,27 @@ public class MenuManager : MonoBehaviour
 
     public void ToMenu()
     {
-        SceneManager.LoadScene(menuScene);
+        LoadScene(menuScene);
     }
 
     public void ToGame()
     {
-        SceneManager.LoadScene(gameScene);
+        LoadScene(gameScene);
     }
 
     public void ExitGame()
     {
         Application.Quit();
+    }
+
+    private void LoadScene(int sceneIndex)
+    {
+        if (SceneFader.Instance != null)
+        {
+            SceneFader.Instance.FadeToScene(sceneIndex);
+            return;
+        }
+
+        SceneManager.LoadScene(sceneIndex);
     }
 }
